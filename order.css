@@ -1,0 +1,85 @@
+#count:not(:empty){position:absolute;top:-9px;right:-9px;background:white;color:black;border-radius:20px;min-width:17px;font-size:11px}
+.longTitle{font-size:min(7vw,12svh)}
+.from{display:block;color:#716b62;font-size:14px;font-weight:500;margin-top:6px}
+.tile canvas.preview{width:100%;height:100%;object-fit:cover;object-position:center}
+.tile .preview:not(.painted){opacity:0}
+#poly{display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:center;background:#322922;color:white}
+#poly img{width:100%;border-radius:14px}
+#poly h2{font-size:4vw;margin:22px 0}
+#poly p{line-height:1.6;color:#e3d8ca;max-width:440px;margin-bottom:28px}
+#poly .pill{background:#f8f6f1;color:#242320}
+dialog:has(.detail){width:min(1120px,96vw);max-height:94svh}
+.detail{grid-template-columns:1.16fr 1fr;gap:3vw}
+.detail>*{min-width:0}
+.lens{aspect-ratio:1.5;background:#e6e1d7}
+.lens canvas{width:100%}
+.lens:not(.magnify) img,.lens.magnify canvas{display:none}
+.productLinks,.priceRow,.sum,.meta,.modes,.qty,#wallSize,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.productLinks{padding:18px 0;font-size:14px;border-bottom:1px solid #d6d1c9}
+.productLinks svg{width:17px}
+.priceRow strong,.sum strong{font-size:clamp(21px,2vw,30px);letter-spacing:-.04em}
+.priceRow button{padding:8px}
+.specs{display:grid;grid-template-columns:.75fr 1.15fr 1.15fr;gap:12px;margin:12px 0}
+.specs label,#wallSize label{display:grid;gap:5px;border:none;padding:0;min-width:0;font-size:12px;color:#68635d}
+.specs label:first-child{grid-column:1/-1}
+.specs select,#wallSize input{width:100%;min-width:0;background:#eeeae4;color:#242320;border:none;border-radius:9px;padding:12px 6px;font-size:13px;font-weight:600}
+.meta,#adjusted,.config .note{font-size:12px;color:#706b63;line-height:1.5}
+#adjusted:empty{display:none}
+#adjusted{color:#865327}
+.modes{border-bottom:1px solid #dad4cb;margin:18px 0 15px;justify-content:flex-start;gap:24px}
+.modes button{padding:8px 0;font-size:14px;color:#766f65}
+.modes [aria-pressed=true]{color:#252420;box-shadow:0 2px #252420}
+.wallFields{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s cubic-bezier(.25,.75,.3,1),opacity .22s ease}
+.wallFields[inert]{grid-template-rows:0fr;opacity:0;pointer-events:none}
+.wallFields>div{min-height:0;overflow:hidden}
+.wallFields .meta{margin:6px 0 14px}
+#wallSize input:focus{outline:2px solid #795f45;outline-offset:-2px}
+@media(max-width:750px){
+  .modes button{min-height:44px}
+  .config .specs select,#wallSize input,.config .qty input{font-size:16px}
+  .config .specs{grid-template-columns:1fr 1.5fr}
+}
+#wallSize label{flex:1}
+.qty{background:#ede9e2;border-radius:30px;gap:0}
+.qty input{width:64px;text-align:center;appearance:textfield}
+.qty input::-webkit-inner-spin-button{appearance:none}
+.qty button{width:38px;height:40px;font-size:21px}
+.config button:disabled{opacity:.42;cursor:default}
+#summary{margin-top:10px}
+#buy{height:52px;margin-top:18px}
+.line{justify-content:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid #ddd}
+.line img{width:70px;height:104px;object-fit:cover}
+.line p{margin:6px 0;font-size:13px}
+.line .controls{color:inherit}
+.line button{padding:5px 9px;background:#eeeae4;border-radius:12px}
+[hidden]{display:none!important}
+@media(min-width:751px) and (max-width:1350px){nav{gap:15px}.tools{gap:16px}.thumbs{gap:4px}.thumbs button{width:6.7vw}}
+@media(max-width:950px){
+.detail{grid-template-columns:1fr}
+.photoset{display:contents}
+.lens{order:-2}
+.config{order:-1}
+.productLinks{padding:6px 0 14px}
+.related{margin:0}
+dialog:has(.detail){width:min(570px,95vw)}
+#poly{grid-template-columns:1fr}
+#poly h2{font-size:8vw}
+}
+@media(max-width:750px){
+.longTitle{font-size:10.1vw}
+.tools{gap:13px}
+.detail{gap:14px}
+.specs{grid-template-columns:1fr 1.3fr;gap:8px}
+.specs label:last-child{grid-column:1/-1}
+.config .meta{font-size:11px}
+.qty input{width:46px}
+.qty button{width:28px}
+.sum strong{font-size:18px}
+dialog:has(.detail) article{padding:24px 16px}
+dialog:has(.detail) h2{font-size:23px;margin-bottom:20px}
+#poly .pill{gap:10px;padding:0 16px}
+.from{font-size:12px}
+}
+.specs label,#wallSize label{grid-template-columns:minmax(0,1fr)}
+.priceRow button{border:1px solid #d6d1c9;border-radius:50%;color:#302922}
+@media(min-width:751px){#point em{background:#241e19a8}}

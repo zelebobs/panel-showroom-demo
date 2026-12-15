@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel — стеновые панели и материалы для интерьера</title>
+<link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="products.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="studio.css">
+<script defer src="studio.js"></script>
+<link rel="stylesheet" href="atelier.css">
+<script defer src="atelier.js"></script>
+<link rel="stylesheet" href="order.css">
+<script defer src="order.js"></script>
+<meta name="description" content="Стеновые панели Panel. Каталог из 48 текстур, примерка на фото комнаты и расчёт цены по размерам стены.">
+<link rel="stylesheet" href="shop.css">
+<script defer src="mask.js"></script><script defer src="shop.js"></script>
+</head>
+<body>
+<header>
+<a class="logo" href="#top"><svg viewBox="0 0 42 38" fill="currentColor"><path d="M1 8 12 1v29L1 37zm14 0L26 1v29l-11 7zm14 0L40 1v29l-11 7z"/></svg>Panel</a>
+<nav><button data-action="materials">Материалы <i data-icon="down"></i></button><a href="#catalog">Каталог текстур</a><a href="#studio">Примерка</a><button data-action="quiz">Подбор по стилю</button></nav>
+<div class="tools">
+<button aria-label="Поиск" data-action="search"><i data-icon="search"></i></button>
+<button aria-label="Избранное" data-action="saved"><i data-icon="heart"></i><b id="badge"></b></button>
+<button aria-label="Корзина" data-action="cart"><i data-icon="bag"></i><b id="count"></b></button>
+<button class="pill outline" data-action="calc">Рассчитать проект <i data-icon="up"></i></button>
+<button aria-label="Меню" class="mobile" data-action="menu"><i data-icon="menu"></i></button>
+</div>
+</header>
+<main>
+<section id="top" class="hero">
+<div class="photos"><img src="assets/panel-room.png" alt="" fetchpriority="high" class="current"></div>
+
+<div class="intro">
+<div class="kicker">Интерьерные решения</div>
+<h1 aria-live="polite">Стеновые<br>панели</h1>
+<div class="hero-actions"><button class="pill white" id="explore">Смотреть каталог <i data-icon="up"></i></button><a href="#studio" class="try">Примерить текстуру <i data-icon="right"></i></a></div>
+</div>
+<button id="point" aria-label="Открыть примерку"><span></span><em>Выбрать фактуру <i data-icon="up"></i></em></button>
+<div class="bottom">
+<div class="controls"><button class="circle" aria-label="Назад" id="prev"><i data-icon="left"></i></button><button class="circle" aria-label="Далее" id="next"><i data-icon="right"></i></button><span id="number">01</span><div class="track"><div></div></div><span id="slideTotal"></span></div>
+<div class="thumbs"></div>
+</div>
+</section>
+<div class="shortcuts"></div>
+<section class="block" id="studio">
+<div class="row"><h2>Примерка текстур</h2><div class="rooms"></div></div>
+<div class="personal" hidden>
+<button id="editPhoto">Уточнить границы</button><button id="discard">Удалить фото</button>
+</div>
+<input type="file" id="file" hidden accept="image/png,image/jpeg,image/webp">
+<div class="workbench">
+<div class="stage">
+<canvas id="surface" width="1440" height="960" aria-label="Пример отделки стены"></canvas>
+<canvas id="overlay" width="1440" height="960" aria-hidden="true"></canvas>
+<div class="split" hidden><div class="divider"><b>‹ &nbsp; ›</b></div><input id="position" type="range" min="0" max="100" aria-label="Граница сравнения"></div>
+<div class="tags"></div>
+</div>
+<div class="palette">
+<div class="row"><span class="caption">Материал стены</span><button class="fav" aria-label="Сохранить текстуру"></button></div>
+<h3 id="choice" aria-live="polite"></h3>
+<select aria-label="Коллекция" id="family"></select>
+<div class="samples"></div>
+<button class="pill black" id="compare">Сравнить текстуры</button>
+<button id="original">Сравнить с исходным фото</button>
+<button id="download">Скачать изображение <i data-icon="down"></i></button>
+</div>
+</div>
+<p class="note">Примерка показывает примерный цвет и масштаб рисунка. Перед заказом сверьтесь с образцом.</p>
+</section>
+<section class="block assembly" id="model">
+<div class="workshop" tabindex="0" role="group" aria-label="3D-модель панели. Для поворота перетаскивайте мышью или используйте стрелки">
+<div class="object"></div>
+<button id="restore">↺ &nbsp; Исходный ракурс</button>
+</div>
+<div class="construction">
+<div class="kicker">Интерактивная 3D-модель</div>
+<h2>Как устроена<br>панель</h2>
+<p>Поверните образец и раздвиньте слои, чтобы увидеть основу, покрытие и соединительный профиль.</p>
+<div id="finishes"></div>
+<label>Раздвинуть слои<input type="range" min="0" max="100" id="separate" value="65"></label>
+<p class="note">Условная схема. Состав и пропорции зависят от модели и способа монтажа.</p>
+</div></section>
+<section class="block" id="catalog">
+<div class="row"><h2>Каталог текстур<sup></sup></h2><label><i data-icon="search"></i><input id="query" type="search" aria-label="Поиск по артикулу" placeholder="Поиск по артикулу"></label></div>
+<div class="filters"></div><div class="catalogTools"><button data-action="board">Моя палитра <i data-icon="up"></i></button><button id="size">Крупные карточки</button></div><div class="grid"></div>
+<button id="more" class="pill black">Показать ещё <i data-icon="down"></i></button>
+</section>
+<section id="poly" class="block">
+<img loading="lazy" src="assets/panel-wave.png" alt="Волнообразный рельеф стеновых панелей над консолью">
+<div><div class="kicker">Коллекция в разработке</div><h2>Полиуретановые панели</h2>
+<p>Рельеф «Волна» меняется вместе с освещением. На визуализации боковой свет подчёркивает глубину рисунка.</p>
+<button class="pill black" data-action="poly">Посмотреть и рассчитать <i data-icon="up"></i></button></div></section>
+<section class="block" id="ideas"><div class="showcase"><div class="row"><h2>Панели в интерьере</h2><span class="counter"></span></div><div class="rail"><div class="gallery"></div></div></div></section>
+<section class="services block">
+<div><div class="kicker">Проект с Panel</div><h2>От образца<br>до монтажа</h2></div>
+<div id="resources"></div></section>
+</main>
+<footer><a href="#top" class="logo">Panel ↑</a><button data-action="privacy">Политика конфиденциальности</button><button data-action="cookies">Настройки cookie</button><button data-action="terms">Условия использования</button></footer>
+<button class="callButton" data-action="callback" aria-label="Заказать обратный звонок" aria-haspopup="dialog">
+  <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.25a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+  <span>Обратный звонок</span>
+</button>
+<dialog><button class="circle close" aria-label="Закрыть" data-action="close"><i data-icon="close"></i></button><article></article></dialog>
+</body></html>
